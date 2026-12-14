@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}จองสำเร็จ | TicketFlash{% endblock %}
+{% block content %}
+<h1>จองตั๋วสำเร็จ</h1>
+<p>หมายเลขคำสั่งซื้อ #{{ order_id }}</p>
+<a href="{% url 'event-home' %}">กลับไปดูคอนเสิร์ตทั้งหมด</a>
+{% endblock %}

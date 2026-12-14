@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}จองตั๋ว | TicketFlash{% endblock %}
+{% block content %}
+<h1>จองตั๋ว {{ event.title }}</h1>
+<p>ใบละ {{ event.price|floatformat:2 }} บาท · เหลือ {{ event.available_tickets }} ใบ</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if event.available_tickets %}
+  <button type="submit">ยืนยันการจอง</button>
+  {% else %}
+  <p>ตั๋วหมดแล้ว</p>
+  {% endif %}
+</form>
+{% endblock %}

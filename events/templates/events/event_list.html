@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}คอนเสิร์ต | TicketFlash{% endblock %}
+{% block content %}
+<h1>คอนเสิร์ตทั้งหมด</h1>
+<section>
+  {% for event in events %}
+  <article>
+    <small>{{ event.category|default:"ไม่ระบุหมวดหมู่" }}</small>
+    <h2>{{ event.title }}</h2>
+    <p>{{ event.price|floatformat:2 }} บาท · เหลือ {{ event.available_tickets }} ใบ</p>
+    <a href="{% url 'event-detail' event.pk %}">ดูรายละเอียด →</a>
+  </article>
+  {% empty %}
+  <p>ยังไม่มีข้อมูลคอนเสิร์ต</p>
+  {% endfor %}
+</section>
+{% endblock %}

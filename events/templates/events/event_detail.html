@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} | TicketFlash{% endblock %}
+{% block content %}
+<small>{{ event.category|default:"ไม่ระบุหมวดหมู่" }}</small>
+<h1>{{ event.title }}</h1>
+<p>ใบละ {{ event.price|floatformat:2 }} บาท</p>
+{% if event.available_tickets %}
+<p>เหลือ {{ event.available_tickets }} ใบ</p>
+<a class="button" href="{% url 'order-create' event.pk %}">จองตั๋ว</a>
+{% else %}
+<p>ตั๋วหมดแล้ว</p>
+{% endif %}
+{% endblock %}
